@@ -13,12 +13,13 @@ jobs:
             compiler: gcc
             configure-args: --warn
 
-          - name: Ubuntu GCC ISB
+          # Test out of source builds
+          - name: Ubuntu GCC OSB
             os: ubuntu-latest
             compiler: gcc
             configure-args: --warn
-            build-dir: "."
-            src-dir: "."
+            build-dir: ../build
+            src-dir:  ../zlib
 
           - name: Ubuntu GCC ARM SF
             os: ubuntu-latest
@@ -61,15 +62,15 @@ jobs:
 
     - name: Generate project files
       run: |
-        [ -d ${{ matrix.build-dir || '../build' }} ] || mkdir ${{ matrix.build-dir || '../build' }}
-        cd ${{ matrix.build-dir || '../build' }}
-        ${{ matrix.src-dir || '../zlib' }}/configure ${{ matrix.configure-args }}
+        [ -d ${{ matrix.build-dir || '.' }} ] || mkdir ${{ matrix.build-dir || '.' }}
+        cd ${{ matrix.build-dir || '.' }}
+        ${{ matrix.src-dir || '.' }}/configure ${{ matrix.configure-args }}
       env:
         CC: ${{ matrix.compiler }}
 
     - name: Compile source code
       run: make -j2
-      working-directory: ${{ matrix.build-dir || '../build' }}
+      working-directory: ${{ matrix.build-dir || '.' }}
 
     - name: Run test cases
       run: |
@@ -77,7 +78,7 @@ jobs:
         make cover
       env:
         QEMU_RUN: ${{ matrix.qemu-run }}
-      working-directory: ${{ matrix.build-dir || '../build' }}
+      working-directory: ${{ matrix.build-dir || '.' }}
 
     - name: Upload build errors
       uses: actions/upload-artifact@v2
@@ -85,5 +86,5 @@ jobs:
       with:
         name: ${{ matrix.name }} (configure)
         path: |
-          ${{ matrix.build-dir || '../build' }}/configure.log
+          ${{ matrix.build-dir || '.' }}/configure.log
         retention-days: 30
