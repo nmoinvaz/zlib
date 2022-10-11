@@ -18,6 +18,11 @@ jobs:
             build-dir: "."
             src-dir: "."
 
+          - name: Ubuntu GCC -O3
+            os: ubuntu-latest
+            compiler: gcc
+            cflags: -O3
+
           - name: Ubuntu Clang
             os: ubuntu-latest
             compiler: clang
@@ -53,6 +58,7 @@ jobs:
       run: cmake -S ${{ matrix.src-dir || '../zlib' }} -B ${{ matrix.build-dir || '../build' }} ${{ matrix.cmake-args }} -D CMAKE_BUILD_TYPE=${{ matrix.build-config || 'Release' }}
       env:
         CC: ${{ matrix.compiler }}
+        CFLAGS: ${{ matrix.cflags }}
 
     - name: Compile source code
       run: cmake --build ${{ matrix.build-dir || '../build' }} --config ${{ matrix.build-config || 'Release' }}
