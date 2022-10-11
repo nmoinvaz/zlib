@@ -74,3 +74,12 @@ jobs:
     - name: Run test cases
       run: make test
       working-directory: ${{ matrix.build-dir || '../build' }}
+
+    - name: Upload build errors
+      uses: actions/upload-artifact@v2
+      if: failure()
+      with:
+        name: ${{ matrix.name }} (configure)
+        path: |
+          ${{ matrix.build-dir || '../build' }}/configure.log
+        retention-days: 30
