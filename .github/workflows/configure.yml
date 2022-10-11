@@ -26,7 +26,7 @@ jobs:
             configure-args: --warn
             chost: arm-linux-gnueabi
             packages: qemu qemu-user gcc-arm-linux-gnueabi libc-dev-armel-cross
-            qemu-run: qemu-arm
+            qemu-run: qemu-arm -L /usr/arm-linux-gnueabi
 
           - name: Ubuntu GCC ARM HF
             os: ubuntu-latest
@@ -34,7 +34,7 @@ jobs:
             configure-args: --warn
             chost: arm-linux-gnueabihf
             packages: qemu qemu-user gcc-arm-linux-gnueabihf libc-dev-armel-cross
-            qemu-run: qemu-arm
+            qemu-run: qemu-arm -L /usr/arm-linux-gnueabihf
 
           - name: Ubuntu GCC AARCH64
             os: ubuntu-latest
@@ -42,7 +42,7 @@ jobs:
             configure-args: --warn
             chost: aarch64-linux-gnu
             packages: qemu qemu-user gcc-aarch64-linux-gnu libc-dev-arm64-cross
-            qemu-run: qemu-aarch64
+            qemu-run: qemu-aarch64 -L /usr/aarch64-linux-gnu
 
           - name: macOS GCC
             os: macos-latest
@@ -66,6 +66,7 @@ jobs:
         ${{ matrix.src-dir || '../zlib' }}/configure ${{ matrix.configure-args }}
       env:
         CC: ${{ matrix.compiler }}
+        QEMU_RUN: ${{ matrix.qemu-run }}
 
     - name: Compile source code
       run: make -j2
