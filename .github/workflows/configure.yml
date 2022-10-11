@@ -72,7 +72,9 @@ jobs:
       working-directory: ${{ matrix.build-dir || '../build' }}
 
     - name: Run test cases
-      run: make test
+      run: |
+        make test
+        make cover
       working-directory: ${{ matrix.build-dir || '../build' }}
 
     - name: Upload build errors
